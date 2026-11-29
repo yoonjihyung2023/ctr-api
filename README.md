@@ -157,3 +157,32 @@ currently integrated into this API.
 - Uvicorn
 - Docker
 - GitHub Actions
+
+
+## Verified Trained Model Inference
+
+Validated on November 29, 2026, using the
+actual trained SASRec-DIN-inspired model.
+
+| Metric | Result |
+|---|---|
+| Dataset size | 2,000,000 impressions |
+| ROC AUC | 0.742281 |
+| LogLoss | 0.392768 |
+| Model readiness | HTTP 200 |
+| Sample prediction | 0.301808 |
+| Artifact version | db981cac8c249176 |
+
+### Verified Capabilities
+
+- Chronological model training and evaluation
+- Model checkpoint loading
+- Vocabulary-based preprocessing
+- FastAPI inference with trained model weights
+- GitHub Actions automated testing
+
+The trained model was successfully validated
+in a Kaggle environment using FastAPI TestClient.
+
+Public deployment is pending.
+Model artifacts are stored privately.
