@@ -1,46 +1,48 @@
-﻿# CTR Prediction API
+﻿
+# CTR Prediction API
 
-A containerized CTR-style inference API built
-with FastAPI and Docker.
+[![CI](https://github.com/yoonjihyung2023/ctr-api/actions/workflows/ci.yml/badge.svg)](https://github.com/yoonjihyung2023/ctr-api/actions/workflows/ci.yml)
+
+A containerized REST API demonstrating CTR prediction serving for advertising and recommendation systems.
+
+**FastAPI | Python | Docker | GitHub Actions**
 
 ## Overview
 
-This repository demonstrates an ML serving
-interface for advertising and recommendation
-systems.
+This project demonstrates the engineering
+workflow for exposing CTR-style predictions
+through a REST API.
 
 The current implementation uses a deterministic
-demo scorer, not a trained CTR model.
+demo scorer rather than a trained ML model.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     A[Client] --> B[FastAPI]
-    B --> C[Input Validation]
+    B --> C[Pydantic Validation]
     C --> D[Demo Scorer]
-    D --> E[Bounded Score]
+    D --> E[Score 0-1]
 ```
 
 ## Features
 
-- REST API for CTR-style prediction
-- Pydantic request validation
+- REST API with input validation
 - Bounded prediction scores
-- Health check endpoint
-- Model metadata endpoint
+- Health and model metadata endpoints
 - Interactive Swagger documentation
 - Docker containerization
+- GitHub Actions CI
 
-## Technology Stack
+## API Endpoints
 
-| Component | Technology |
-|---|---|
-| Language | Python 3.10 |
-| API | FastAPI |
-| Validation | Pydantic |
-| Server | Uvicorn |
-| Container | Docker |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Service health |
+| GET | `/model-info` | Model metadata |
+| POST | `/predict` | Demo scoring |
+| GET | `/docs` | Swagger UI |
 
 ## Quickstart
 
@@ -58,22 +60,17 @@ pip install -r requirements.txt
 uvicorn app.main:app --port 8000
 ```
 
-## API Endpoints
+Swagger UI:
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /health | Service health |
-| GET | /model-info | Model metadata |
-| POST | /predict | Demo prediction |
-| GET | /docs | Swagger UI |
+http://localhost:8000/docs
 
-## Health Check
+## API Examples
+
+### Health Check
 
 ```bash
 curl http://localhost:8000/health
 ```
-
-Response:
 
 ```json
 {
@@ -82,7 +79,21 @@ Response:
 }
 ```
 
-## Prediction Example
+### Model Information
+
+```bash
+curl http://localhost:8000/model-info
+```
+
+```json
+{
+  "model": "demo-ctr-model",
+  "task": "CTR prediction",
+  "output": "score in [0, 1]"
+}
+```
+
+### Prediction
 
 ```bash
 curl -X POST http://localhost:8000/predict \
@@ -97,7 +108,7 @@ curl -X POST http://localhost:8000/predict \
   }'
 ```
 
-Expected response (rounded for readability):
+Expected response, rounded for readability:
 
 ```json
 {
@@ -106,37 +117,43 @@ Expected response (rounded for readability):
 }
 ```
 
-## Model Limitations
-
-The current score is generated using deterministic
-rules and is not a calibrated click probability.
-
-This repository does not currently serve the
-trained SASRec-DIN-inspired research model.
-
 ## Deployment
 
-Demo deployment:
+- [Swagger UI](https://ctr-api.onrender.com/docs)
+- [Health Check](https://ctr-api.onrender.com/health)
+- [Model Info](https://ctr-api.onrender.com/model-info)
+- [CI Workflow](https://github.com/yoonjihyung2023/ctr-api/actions/workflows/ci.yml)
 
-https://ctr-api.onrender.com/docs
+Hosted endpoint availability may vary.
+The service can also be tested locally.
 
-The hosted endpoint may be unavailable.
-Use the local Docker environment for testing.
+## Limitations
 
-## Roadmap
+The current scorer is rule-based.
+Its output is not a calibrated click probability.
+
+The trained sequential recommendation model
+from the related research repository is not
+currently integrated into this API.
+
+## Engineering Roadmap
 
 - [ ] Trained model artifact loading
 - [ ] Training-serving feature parity
-- [ ] Model readiness endpoint
+- [ ] Model readiness checks
 - [ ] Batch inference
 - [ ] Latency and throughput benchmarks
 
-## Related Research
+## Related Projects
 
-CTR prediction and sequential recommendation:
+- [CTR Sequential Recommendation](https://github.com/yoonjihyung2023/ctr-seqrec-avazu)
+- [Ranking Evaluation Toolkit](https://github.com/yoonjihyung2023/ranking-eval-toolkit)
 
-https://github.com/yoonjihyung2023/ctr-seqrec-avazu
+## Technology Stack
 
-Ranking evaluation toolkit:
-
-https://github.com/yoonjihyung2023/ranking-eval-toolkit
+- Python 3.10
+- FastAPI
+- Pydantic
+- Uvicorn
+- Docker
+- GitHub Actions
