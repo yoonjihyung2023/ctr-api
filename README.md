@@ -186,3 +186,33 @@ in a Kaggle environment using FastAPI TestClient.
 
 Public deployment is pending.
 Model artifacts are stored privately.
+
+
+## Inference Performance Benchmark
+
+Benchmarked on November 29, 2026,
+using the trained SASRec-DIN-inspired model.
+
+| Metric | Result |
+|---|---:|
+| Requests | 200 |
+| Warm-up requests | 20 |
+| Mean latency | 3.77 ms |
+| P50 latency | 3.74 ms |
+| P95 latency | 4.37 ms |
+| P99 latency | 4.76 ms |
+| Sequential throughput | 265.01 req/s |
+| Successful requests | 200/200 |
+
+### Benchmark Configuration
+
+- Environment: Kaggle
+- Framework: PyTorch + FastAPI
+- PyTorch threads: 4
+- Model: SASRec-DIN-inspired
+- Client: FastAPI TestClient
+- Concurrency: 1
+
+Results represent warm, in-process API inference
+without external network overhead.
+Production load testing is pending.
