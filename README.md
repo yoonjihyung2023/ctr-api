@@ -1,142 +1,142 @@
-﻿## Model Note
+﻿# CTR Prediction API
 
-This project uses a **demo stub model for serving proof**.
+A containerized CTR-style inference API built
+with FastAPI and Docker.
 
-The goal of this repository is to demonstrate a production-style ML serving structure with FastAPI, Docker, health checks, API documentation, and predictable inference responses.
+## Overview
 
-It is not intended to claim a fully trained production CTR model.
+This repository demonstrates an ML serving
+interface for advertising and recommendation
+systems.
 
-## Live API Verification
+The current implementation uses a deterministic
+demo scorer, not a trained CTR model.
 
-- Health: https://ctr-api.onrender.com/health
-- Swagger UI: https://ctr-api.onrender.com/docs
-- Model info: https://ctr-api.onrender.com/model-info
-- Latest verification note: docs/live-api-verification.md
+## Architecture
 
-Current check:
-- /health OK: **True**
-- /docs OK: **True**
-- /model-info OK: **True**
+```mermaid
+flowchart LR
+    A[Client] --> B[FastAPI]
+    B --> C[Input Validation]
+    C --> D[Demo Scorer]
+    D --> E[Bounded Score]
+```
 
+## Features
 
-[![CI](https://github.com/yoonjihyung2023/ctr-api/actions/workflows/ci.yml/badge.svg)](https://github.com/yoonjihyung2023/ctr-api/actions/workflows/ci.yml)
-
-FastAPI + Docker inference API for CTR-style prediction.
-
-Live Demo: https://ctr-api.onrender.com/docs
-
-## What this project proves
-
-This project shows that I can serve an ML-style prediction model as a real API, not just train offline notebooks.
-
-It demonstrates:
-
-- FastAPI inference API
-- Dockerized serving
+- REST API for CTR-style prediction
+- Pydantic request validation
+- Bounded prediction scores
 - Health check endpoint
-- Model info endpoint
-- Prediction endpoint
-- GitHub Actions CI
-- Live Swagger UI demo
+- Model metadata endpoint
+- Interactive Swagger documentation
+- Docker containerization
 
-## API endpoints
+## Technology Stack
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | /health | Check API and model status |
-| GET | /model-info | Show model path and device |
-| POST | /predict | Return CTR-style prediction score |
+| Component | Technology |
+|---|---|
+| Language | Python 3.10 |
+| API | FastAPI |
+| Validation | Pydantic |
+| Server | Uvicorn |
+| Container | Docker |
 
 ## Quickstart
 
-Build and run:
+### Docker
 
-    docker build -t ctr-api .
-    docker run -p 8000:8000 ctr-api
+```bash
+docker build -t ctr-api .
+docker run --rm -p 8000:8000 ctr-api
+```
 
-Open Swagger UI:
+### Local Development
 
-    http://127.0.0.1:8000/docs
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --port 8000
+```
 
-## Example
+## API Endpoints
 
-Health check:
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Service health |
+| GET | /model-info | Model metadata |
+| POST | /predict | Demo prediction |
+| GET | /docs | Swagger UI |
 
-    curl http://127.0.0.1:8000/health
+## Health Check
 
-Expected response:
+```bash
+curl http://localhost:8000/health
+```
 
-    {"ok":true,"model_loaded":true}
+Response:
 
-Model info:
+```json
+{
+  "ok": true,
+  "service": "ctr-api"
+}
+```
 
-    curl http://127.0.0.1:8000/model-info
+## Prediction Example
 
-Prediction endpoint:
+```bash
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user_001",
+    "item_id": "ad_001",
+    "features": {
+      "hour": 12,
+      "device_type": 1
+    }
+  }'
+```
 
-    POST /predict
+Expected response (rounded for readability):
 
-Live Swagger UI:
+```json
+{
+  "score": 0.62,
+  "model": "demo-ctr-model"
+}
+```
 
-    https://ctr-api.onrender.com/docs
+## Model Limitations
 
-## Portfolio signal
+The current score is generated using deterministic
+rules and is not a calibrated click probability.
 
-For recruiters, this repo proves basic production-oriented ML serving ability:
+This repository does not currently serve the
+trained SASRec-DIN-inspired research model.
 
-- offline model concept to API endpoint
-- API endpoint to Docker container
-- Docker container to live demo
-- GitHub repo to CI-visible project
+## Deployment
 
-Related benchmark repo:
+Demo deployment:
+
+https://ctr-api.onrender.com/docs
+
+The hosted endpoint may be unavailable.
+Use the local Docker environment for testing.
+
+## Roadmap
+
+- [ ] Trained model artifact loading
+- [ ] Training-serving feature parity
+- [ ] Model readiness endpoint
+- [ ] Batch inference
+- [ ] Latency and throughput benchmarks
+
+## Related Research
+
+CTR prediction and sequential recommendation:
 
 https://github.com/yoonjihyung2023/ctr-seqrec-avazu
 
-## Tech stack
+Ranking evaluation toolkit:
 
-- Python
-- FastAPI
-- PyTorch
-- Docker
-- Uvicorn
-- GitHub Actions
-
-
-## Sample prediction request
-
-```bash
-curl -X POST http://127.0.0.1:8000/predict ^
-  -H "Content-Type: application/json" ^
-  -d "{\"request_id\":\"demo\",\"features\":[1,2,3]}"
-```
-
-Expected response:
-
-```json
-{"ok":true,"request_id":"demo","score":6.0}
-```
-
-
-
-
-
-## API Docs
-
-After starting the server, open:
-
-```bash
-http://localhost:8000/docs
-
-The FastAPI Swagger UI provides interactive documentation for testing the API endpoints.n
-
-Project Structure
-ctr-api/
-├── app/
-│   └── main.py
-├── tests/
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
-
+https://github.com/yoonjihyung2023/ranking-eval-toolkit
