@@ -1,0 +1,7 @@
+# Add these entries to your existing .gitignore.
+artifacts/
+*.pt
+*.pth
+vocab.json
+*.joblib
+test_predictions.csv.gz

@@ -1,0 +1,27 @@
+{
+  "hour": "14102109",
+  "features": {
+    "C1": "example",
+    "banner_pos": "example",
+    "site_id": "example",
+    "site_domain": "example",
+    "site_category": "example",
+    "app_id": "example",
+    "app_domain": "example",
+    "app_category": "example",
+    "device_id": "example",
+    "device_ip": "example",
+    "device_model": "example",
+    "device_type": "example",
+    "device_conn_type": "example",
+    "C14": "example",
+    "C15": "example",
+    "C16": "example",
+    "C17": "example",
+    "C18": "example",
+    "C19": "example",
+    "C20": "example",
+    "C21": "example"
+  },
+  "history": []
+}

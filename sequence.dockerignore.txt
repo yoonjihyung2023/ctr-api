@@ -1,0 +1,8 @@
+# Add these entries to your existing .dockerignore.
+artifacts/
+*.pt
+*.pth
+vocab.json
+*.joblib
+test_predictions.csv.gz
+.git/
